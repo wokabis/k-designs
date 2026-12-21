@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Productivity Prompts</title>
+<style>
+:root{--accent:#e0694f;--ink:#1d2433;--title:#b0432f;--card:#eef1f8;--bg:#f1f3f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.banner{background:var(--accent);color:#fff;text-align:center;padding:26px 16px;margin:34px 0 34px;font-size:clamp(24px,5vw,38px);font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.banner span{color:#ffd24a;margin-right:6px}
+.grid{max-width:980px;margin:0 auto;padding:0 20px 50px;display:grid;grid-template-columns:repeat(2,1fr);gap:34px 30px}
+.card{position:relative;background:var(--card);border-radius:18px;padding:22px 24px 24px;border-left:5px solid var(--accent);box-shadow:0 8px 22px rgba(30,40,70,.13);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(30,40,70,.18)}
+.card h2{color:var(--title);font-size:21px;font-weight:800;margin-bottom:10px}
+.card p{font-size:19px;line-height:1.38;font-weight:500}
+.copy{position:absolute;top:14px;right:14px;border:0;background:#fff;color:var(--title);font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;cursor:pointer;opacity:0;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.card:hover .copy,.copy:focus{opacity:1}
+.copy.done{background:var(--accent);color:#fff;opacity:1}
+@media(max-width:640px){.grid{grid-template-columns:1fr;gap:22px}.copy{opacity:1}.card p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="banner"><span>⚡</span>Productivity Prompts</div>
+<main class="grid" id="grid"></main>
+<script>
+const prompts=[
+ "Design my full weekly schedule as a solo creator. Sort every task by revenue impact. Show me Monday to Sunday.",
+ "Build a content batching system to plan, create, edit, and schedule a full month of posts in ONE day. Step-by-step.",
+ "Create a time-blocked daily plan. Deep creative work in the morning. Admin in the afternoon. Add energy breaks.",
+ "List 10 AI automations I can set up today that save me at least 5 hours every week. Include tool for each.",
+ "Take my messy to-do list: [LIST]. Turn it into a clean weekly action plan with deadlines and time estimates.",
+ "Build me a simple YES or NO filter to decide fast if a new opportunity is worth my time."
+];
+const grid=document.getElementById('grid');
+prompts.forEach((t,i)=>{
+ const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<h2>Prompt ${i+1}</h2><p></p><button class="copy">Copy</button>`;
+ c.querySelector('p').textContent=t;
+ const b=c.querySelector('.copy');
+ const copy=async()=>{
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1500)
+ };
+ c.onclick=copy;
+ grid.appendChild(c);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Pharmaflow</title>
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#1b2437;--mut:#7c8499;--line:#e6e9f2;--side:#0f1a33;--side2:#1a2748;--blue:#1d63e8;--shadow:0 2px 10px rgba(30,50,110,.07);--field:#f6f8fc}
+[data-theme=dark]{--bg:#0b1222;--card:#131c33;--ink:#e8edfa;--mut:#8a96b5;--line:#243050;--shadow:0 2px 10px rgba(0,0,0,.35);--field:#0e1730}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;transition:background .2s,color .2s}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* sidebar */
+.side{position:fixed;left:0;top:0;bottom:0;width:230px;background:var(--side);color:#c9d3ee;display:flex;flex-direction:column;z-index:60;transition:transform .25s,width .25s;overflow-y:auto}
+.side .grp{font-size:10px;letter-spacing:1.3px;color:#6f7ea6;padding:22px 24px 8px;font-weight:600}
+.nav{display:flex;align-items:center;gap:12px;margin:2px 12px;padding:11px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;transition:.15s;color:#d5ddf3}
+.nav:hover{background:var(--side2)}
+.nav.on{background:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(29,99,232,.4)}
+.nav .ch{margin-left:auto;opacity:.6;width:14px;height:14px}
+.nav .bd{margin-left:auto;font-size:8px;font-weight:800;background:#3a4a78;color:#fff;padding:2px 6px;border-radius:6px;letter-spacing:.4px}
+.nav .bd+.ch{margin-left:6px}
+.side .sp{flex:1;min-height:24px}
+.brandm{display:none}
+/* main */
+.main{margin-left:230px;min-height:100vh;transition:margin .25s}
+body.collapsed .side{width:0;overflow:hidden}
+body.collapsed .main{margin-left:0}
+.top{height:56px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 22px;position:sticky;top:0;z-index:40}
+.top h1{font-size:14px;font-weight:700;color:var(--blue)}
+.ib{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ink);position:relative;transition:.15s}
+.ib:hover{background:var(--field)}
+.ib .n{position:absolute;top:2px;right:2px;background:#e5484d;color:#fff;border-radius:8px;font-size:8px;min-width:14px;height:14px;display:grid;place-items:center;font-weight:700}
+.sel{border:1px solid #20263a;border-radius:6px;height:30px;padding:0 10px;background:var(--card);font-size:12px;min-width:150px}
+.me{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.me i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#b9c4dd,#8f9bb9);display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px}
+.sp1{flex:1}
+.page{padding:24px 28px 50px;max-width:1500px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.head h2{font-size:18px;font-weight:700}
+.crumb{font-size:10px;color:var(--mut);margin-top:3px}
+.hr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 10px;height:30px;color:var(--mut);box-shadow:var(--shadow)}
+.search input{border:0;background:none;outline:none;font-size:11px;width:150px}
+.kbd{font-size:9px;background:var(--field);border-radius:4px;padding:2px 6px;color:var(--mut)}
+.bt{height:30px;padding:0 14px;border-radius:7px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.bt.p{background:var(--blue);color:#fff}.bt.p:hover{filter:brightness(1.12)}
+.bt.g{color:var(--blue)}.bt.g:hover{background:var(--card)}
+.spin svg{animation:sp .8s linear}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:16px}
+.st{background:var(--card);border-radius:12px;padding:20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);transition:.2s}
+.st:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(30,50,110,.14)}
+.st .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none}
+.st b{display:block;font-size:17px;font-weight:700}
+.st span{font-size:10.5px;color:var(--mut)}
+.g{background:#d9f7e6;color:#1da05a}.b{background:#dcebff;color:#2a6fe0}.r{background:#fde0e0;color:#e03a3a}.y{background:#fdf0cc;color:#d89a0a}.pk{background:#fde0ea;color:#e0386a}.pu{background:#eadcff;color:#7a45e0}
+[data-theme=dark] .g,[data-theme=dark] .b,[data-theme=dark] .r,[data-theme=dark] .y,[data-theme=dark] .pk,[data-theme=dark] .pu{filter:brightness(.85)}
+/* actions */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:22px 0 26px}
+.ac{border-radius:12px;color:#fff;padding:22px 8px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;font-weight:700;transition:.2s;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.ac:hover{transform:translateY(-4px);filter:brightness(1.07);box-shadow:0 12px 22px rgba(0,0,0,.22)}
+.ac .c{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.a1{background:linear-gradient(135deg,#27c26a,#1fa85a)}.a2{background:linear-gradient(135deg,#3b7bf0,#2a63d8)}.a3{background:linear-gradient(135deg,#ef4d4d,#d93b3b)}
+.a4{background:linear-gradient(135deg,#a24bea,#8a35d4)}.a5{background:linear-gradient(135deg,#ff8a1f,#f06f0a)}.a6{background:linear-gradient(135deg,#1db99a,#13a085)}.a7{background:linear-gradient(135deg,#5b5be8,#4545d0)}
+/* activity */
+.sec{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec h3{font-size:14px;font-weight:700}
+.sec div{display:flex;gap:18px;font-size:11px;font-weight:600;color:var(--blue);align-items:center}
+.live{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.live i{width:7px;height:7px;border-radius:50%;background:#1db954;animation:pl 1.4s infinite}
+.live.off i{background:#aab;animation:none}
+@keyframes pl{50%{box-shadow:0 0 0 5px rgba(29,185,84,.2)}}
+.tbl{background:var(--card);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.tr{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr 1fr;padding:14px 22px;font-size:12px;border-bottom:1px solid var(--line);align-items:center}
+.tr.h{font-size:9.5px;color:var(--mut);letter-spacing:.8px;font-weight:700}
+.empty{text-align:center;padding:60px 20px 80px;color:var(--mut)}
+.empty .e{width:34px;height:34px;border-radius:8px;background:var(--field);margin:0 auto 18px}
+.empty b{display:block;color:var(--ink);font-size:12px;font-weight:700;margin-bottom:6px}
+.empty small{font-size:9.5px}
+.pill{display:inline-block;background:#d9f7e6;color:#17864a;font-weight:700;font-size:10px;padding:3px 10px;border-radius:20px;width:max-content}
+/* modal + toast */
+.mod{position:fixed;inset:0;background:rgba(10,18,40,.55);display:none;place-items:center;z-index:100;padding:16px}
+.mod.open{display:grid}
+.box{background:var(--card);border-radius:14px;padding:24px;width:min(400px,100%);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.box h4{font-size:16px;margin-bottom:16px}
+.box label{display:block;font-size:11px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+.box select,.box input{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 10px;outline:none}
+.box .tot{margin:16px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between}
+.box .row{display:flex;gap:10px;justify-content:flex-end}
+.box .bt{height:36px;padding:0 18px;font-size:12px}
+.toast{position:fixed;right:22px;bottom:22px;background:#0f1a33;color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;transform:translateY(30px);opacity:0;transition:.3s;z-index:120;pointer-events:none}
+.toast.show{transform:none;opacity:1}
+.scrim{display:none}
+@media(max-width:900px){
+ .side{transform:translateX(-100%);width:250px}
+ body.open .side{transform:none}
+ body.open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55}
+ .main,body.collapsed .main{margin-left:0}
+ .page{padding:18px 14px 40px}
+ .search input{width:110px}
+ .sel{min-width:110px}.me span{display:none}
+}
+@media(max-width:560px){.tr{grid-template-columns:1fr 1fr;gap:4px}.tr.h{display:none}.sel{display:none}}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+ <div class="grp" style="padding-top:18px">MAIN</div>
+ <div class="nav on" data-p="Dashboard"><svg class="i" viewBox="0 0 24 24"><use href="#grid"/></svg>Dashboard</div>
+ <div class="nav" data-p="Pharmacy"><svg class="i" viewBox="0 0 24 24"><use href="#store"/></svg>Pharmacy<svg class="i ch"><use href="#chev"/></svg></div>
+ <div class="grp">STOCK MANAGEMENT</div>
+ <div class="nav" data-p="Inventory"><svg class="i" viewBox="0 0 24 24"><use href="#box"/></svg>Inventory<span class="bd">UPDATED</span><svg class="i ch"><use href="#chev"/></svg></div>
+ <div class="nav" data-p="DDA Register"><svg class="i" viewBox="0 0 24 24"><use href="#shield"/></svg>DDA Register<svg class="i ch"><use href="#chev"/></svg></div>
+ <div class="nav" data-p="Medications"><svg class="i" viewBox="0 0 24 24"><use href="#pill"/></svg>Medications<span class="bd">UPDATED</span><svg class="i ch"><use href="#chev"/></svg></div>
+ <div class="nav" data-p="My Orders"><svg class="i" viewBox="0 0 24 24"><use href="#clip"/></svg>My Orders<svg class="i ch"><use href="#chev"/></svg></div>
+ <div class="grp">SUPPLY CHAIN</div>
+ <div class="nav" data-p="Supplier"><svg class="i" viewBox="0 0 24 24"><use href="#truck"/></svg>Supplier</div>
+ <div class="nav" data-p="Wholesale"><svg class="i" viewBox="0 0 24 24"><use href="#store"/></svg>Wholesale<svg class="i ch"><use href="#chev"/></svg></div>
+ <div class="grp">PEOPLE</div>
+ <div class="nav" data-p="Patients"><svg class="i" viewBox="0 0 24 24"><use href="#users"/></svg>Patients<svg class="i ch"><use href="#chev"/></svg></div>
+ <div class="grp">FINANCE</div>
+ <div class="nav" data-p="Expenses"><svg class="i" viewBox="0 0 24 24"><use href="#wallet"/></svg>Expenses<svg class="i ch"><use href="#chev"/></svg></div>
+ <div class="nav" data-p="Reports"><svg class="i" viewBox="0 0 24 24"><use href="#bar"/></svg>Reports<svg class="i ch"><use href="#chev"/></svg></div>
+ <div class="sp"></div>
+ <div class="nav" data-p="Settings" style="margin-bottom:16px"><svg class="i" viewBox="0 0 24 24"><use href="#cog"/></svg>Settings</div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="main">
+ <header class="top">
+  <button class="ib" id="burger" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><use href="#menu"/></svg></button>
+  <h1>Pharmaflow</h1>
+  <div class="sp1"></div>
+  <select class="sel"><option>Pharmaflow</option><option>Pharmaflow – Branch 2</option></select>
+  <button class="ib" id="theme" aria-label="Theme"><svg class="i" viewBox="0 0 24 24"><use href="#moon"/></svg></button>
+  <button class="ib" aria-label="Mail"><svg class="i" viewBox="0 0 24 24"><use href="#mail"/></svg></button>
+  <button class="ib" id="bell" aria-label="Alerts"><svg class="i" viewBox="0 0 24 24"><use href="#bell"/></svg><span class="n" id="bn">5</span></button>
+  <div class="me"><i>👤</i><span>Developer</span></div>
+ </header>
+
+ <div class="page">
+  <div class="head">
+   <div><h2>Dashboard</h2><div class="crumb">Home | Dashboard</div></div>
+   <div class="hr">
+    <label class="search"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><use href="#search"/></svg><input id="q" placeholder="Search anything…"><span class="kbd">⌘K</span></label>
+    <button class="bt p" data-act="Raise Ticket"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><use href="#ticket"/></svg>Raise Ticket</button>
+    <button class="bt g" id="refresh"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><use href="#refresh"/></svg>Refresh All</button>
+   </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="acts">
+   <button class="ac a1" data-act="New Sale"><span class="c"><svg class="i" viewBox="0 0 24 24"><use href="#cart"/></svg></span>New Sale</button>
+   <button class="ac a2" data-act="Add Item"><span class="c"><svg class="i" viewBox="0 0 24 24"><use href="#plusc"/></svg></span>Add Item</button>
+   <button class="ac a3" data-act="Create Order"><span class="c"><svg class="i" viewBox="0 0 24 24"><use href="#file"/></svg></span>Create Order</button>
+   <button class="ac a4" data-act="Add Customer"><span class="c"><svg class="i" viewBox="0 0 24 24"><use href="#userp"/></svg></span>Add Customer</button>
+   <button class="ac a5" data-act="Add Expense"><span class="c"><svg class="i" viewBox="0 0 24 24"><use href="#dollar"/></svg></span>Add Expense</button>
+   <button class="ac a6" data-act="Generate Report"><span class="c"><svg class="i" viewBox="0 0 24 24"><use href="#bar"/></svg></span>Generate Report</button>
+   <button class="ac a7" data-act="Raise Ticket"><span class="c"><svg class="i" viewBox="0 0 24 24"><use href="#ticket"/></svg></span>Raise Ticket</button>
+  </div>
+
+  <div class="sec"><h3>Today's Activities</h3><div><span class="live" id="live"><i></i>LIVE</span><a href="#" onclick="return false">View All →</a></div></div>
+  <div class="tbl">
+   <div class="tr h"><span>TIME</span><span>ACCOUNT</span><span>USER</span><span>AMOUNT</span><span>STATUS</span></div>
+   <div id="rows"><div class="empty"><div class="e"></div><b>No activities recorded today</b><small>Activities will appear here once sales, orders or updates are made.</small></div></div>
+  </div>
+ </div>
+</div>
+
+<div class="mod" id="mod"><form class="box" id="form">
+ <h4>New Sale</h4>
+ <label>Item</label><select id="item"></select>
+ <label>Quantity</label><input id="qty" type="number" min="1" value="1">
+ <label>Payment account</label><select id="acc"><option>Cash</option><option>M-Pesa</option><option>Card</option></select>
+ <div class="tot"><span>Total</span><span id="tot">KSH 0.00</span></div>
+ <div class="row"><button type="button" class="bt g" id="cancel">Cancel</button><button class="bt p">Complete Sale</button></div>
+</form></div>
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="menu"><path d="M3 6h18M3 12h18M3 18h18"/></g>
+<g id="grid"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></g>
+<g id="chev"><path d="M9 18l6-6-6-6"/></g>
+<g id="search"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></g>
+<g id="bell"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></g>
+<g id="mail"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></g>
+<g id="moon"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></g>
+<g id="plusc"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></g>
+<g id="cart"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></g>
+<g id="file"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></g>
+<g id="userp"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></g>
+<g id="bar"><path d="M18 20V10M12 20V4M6 20v-6"/></g>
+<g id="ticket"><path d="M2 9V6h20v3a3 3 0 0 0 0 6v3H2v-3a3 3 0 0 0 0-6z"/></g>
+<g id="refresh"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></g>
+<g id="cog"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></g>
+<g id="box"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5zM3.3 7L12 12l8.7-5M12 22V12"/></g>
+<g id="shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></g>
+<g id="pill"><path d="M10.5 20.5l-7-7a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7zM8.5 8.5l7 7"/></g>
+<g id="clip"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></g>
+<g id="truck"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></g>
+<g id="store"><path d="M3 9l1-5h16l1 5M3 9v11h18V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></g>
+<g id="users"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></g>
+<g id="wallet"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></g>
+<g id="alert"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></g>
+<g id="clock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g>
+<g id="dollar"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></g>
+<g id="trend"><path d="M23 6l-9.5 9.5-5-5L1 18M17 6h6v6"/></g>
+</defs></svg>
+
+<script>
+const $=id=>document.getElementById(id);
+const ST=[
+ ['Sales Today','sales',0,'money','g','file'],['Stock Value','stockv',16694.17,'money','b','trend'],['Expenses Today','exp',0,'money','r','file'],['Low Stock Items','low',0,'num','y','alert'],['Expiring Soon','expiring',1,'num','pk','clock'],
+ ['Outstanding Payments','outst',0,'money','pu','wallet'],['Suppliers','sup',3,'num','g','truck'],['Inventory Value','invv',57264.43,'money','g','bar'],['Expired Items','expd',0,'num','b','alert'],['Total Products','prod',9,'num','y','box']
+];
+const state={sales:0};
+$('stats').innerHTML=ST.map(s=>`<div class="st"><div class="ic ${s[4]}"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><use href="#${s[5]}"/></svg></div><div><b data-k="${s[1]}" data-t="${s[3]}">–</b><span>${s[0]}</span></div></div>`).join('');
+const fmt=(t,v)=>t==='money'?'KSH '+v.toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(v).toString();
+const VAL={};ST.forEach(s=>VAL[s[1]]=s[2]);
+function animate(){document.querySelectorAll('[data-k]').forEach(el=>{
+ const to=VAL[el.dataset.k],t=el.dataset.t,t0=performance.now();
+ (function f(n){const k=Math.min(1,(n-t0)/900);el.textContent=fmt(t,to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+animate();
+// toast
+let th;const say=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(th);th=setTimeout(()=>t.classList.remove('show'),2000)};
+// sidebar
+const body=document.body;
+$('burger').onclick=()=>innerWidth>900?body.classList.toggle('collapsed'):body.classList.toggle('open');
+$('scrim').onclick=()=>body.classList.remove('open');
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===n));if(innerWidth<=900)body.classList.remove('open');if(n.dataset.p!=='Dashboard')say(n.dataset.p+' – not built in this demo')});
+// theme / bell
+$('theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark'};
+$('bell').onclick=()=>{$('bn').style.display='none';say('No new notifications')};
+// refresh
+$('refresh').onclick=()=>{const b=$('refresh');b.classList.add('spin');animate();setTimeout(()=>{b.classList.remove('spin');say('Dashboard refreshed')},800)};
+// live
+$('live').onclick=()=>{$('live').classList.toggle('off');say($('live').classList.contains('off')?'Live updates paused':'Live updates on')};
+// search shortcut
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('q').focus()}});
+// quick actions
+const ITEMS=[['Paracetamol 500mg (10s)',50],['Amoxicillin 500mg (10s)',250],['ORS Sachet',40],['Vitamin C 1000mg',600],['Cough Syrup 100ml',320]];
+$('item').innerHTML=ITEMS.map((i,k)=>`<option value="${k}">${i[0]} — KSH ${i[1]}</option>`).join('');
+const total=()=>ITEMS[$('item').value][1]*Math.max(1,+$('qty').value||1);
+const upd=()=>$('tot').textContent=fmt('money',total());
+$('item').onchange=$('qty').oninput=upd;upd();
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.act==='New Sale'){$('mod').classList.add('open')}else say(b.dataset.act+' – not built in this demo');
+});
+$('cancel').onclick=()=>$('mod').classList.remove('open');
+$('mod').onclick=e=>{if(e.target===$('mod'))$('mod').classList.remove('open')};
+$('form').onsubmit=e=>{
+ e.preventDefault();const amt=total(),now=new Date();
+ VAL.sales+=amt;animate();
+ const rows=$('rows');if(rows.querySelector('.empty'))rows.innerHTML='';
+ rows.insertAdjacentHTML('afterbegin',`<div class="tr"><span>${now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span><span>${$('acc').value}</span><span>Developer</span><span>${fmt('money',amt)}</span><span><i class="pill" style="font-style:normal">Completed</i></span></div>`);
+ $('mod').classList.remove('open');say('Sale recorded: '+fmt('money',amt));
+};
+</script>
+</body>
+</html>

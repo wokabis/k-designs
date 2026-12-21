@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands & Shortcuts Cheatsheets</title>
+<style>
+:root{--bg:#13264a;--bg2:#0e1c38;--line:#1f8f6a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Inter",Helvetica,Arial,sans-serif;background:radial-gradient(circle at 50% 0,#1b3566,var(--bg) 45%,var(--bg2));color:#fff;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 20px 60px}
+/* top controls */
+.ctl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:0 auto 34px;max-width:640px}
+.ctl input{flex:1;min-width:200px;height:46px;border-radius:12px;border:1.5px solid #2c4a84;background:#0f1f3d;color:#fff;padding:0 16px;font-size:15px;outline:none;transition:.2s}
+.ctl input:focus{border-color:#4aa3ff;box-shadow:0 0 0 3px rgba(74,163,255,.2)}
+.tg{height:46px;border-radius:12px;background:#1e3a70;color:#cfe0ff;border:1.5px solid #2c4a84;padding:0 18px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.tg:hover{background:#27498c}.tg.on{background:#2f7bff;color:#fff;border-color:#2f7bff}
+/* map layout */
+.map{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-areas:"a h b" "c t d" "e f g";gap:56px 56px;position:relative;align-items:start}
+.map>.card:nth-of-type(1){grid-area:a}.map>.card:nth-of-type(2){grid-area:b}.map>.card:nth-of-type(3){grid-area:c}
+.map>.card:nth-of-type(4){grid-area:d}.map>.card:nth-of-type(5){grid-area:e}.map>.card:nth-of-type(6){grid-area:f}.map>.card:nth-of-type(7){grid-area:g}
+.hub{grid-area:h;text-align:center;align-self:center;font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1;letter-spacing:1px;text-transform:uppercase}
+.tux{grid-area:t;justify-self:center;align-self:center;width:150px;height:150px;border-radius:14px;background:#4d9a3e;display:grid;place-items:center;font-size:92px;box-shadow:0 14px 30px rgba(0,0,0,.4);border:5px solid #1fa97a;position:relative;z-index:2;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+/* connectors */
+.map:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:linear-gradient(var(--line),var(--line));transform:translateX(-50%);z-index:0;border-radius:4px;opacity:.9}
+.map:after{content:"";position:absolute;left:18%;right:18%;top:50%;height:4px;background:var(--line);transform:translateY(-50%);z-index:0;border-radius:4px;opacity:.9}
+/* cards */
+.card{background:#f4f6fb;color:#1c2540;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35);position:relative;z-index:2;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.45)}
+.card h2{color:#fff;text-align:center;text-transform:uppercase;font-size:15px;font-weight:800;letter-spacing:.4px;line-height:1.35;padding:14px 12px;min-height:62px;display:flex;align-items:center;justify-content:center}
+.card ul{list-style:none;padding:12px 16px 16px}
+.card li{display:flex;align-items:baseline;gap:12px;padding:5px 6px;border-radius:8px;cursor:pointer;font-size:17px;font-weight:500;transition:background .15s,opacity .2s;flex-wrap:wrap}
+.card li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;transform:translateY(-1px)}
+.card li:hover{background:rgba(0,0,0,.06)}
+.card li code{font-family:inherit}
+.card li small{display:none;width:100%;padding-left:20px;font-size:12.5px;color:#58627f;font-weight:400;line-height:1.4}
+body.desc .card li small{display:block}
+.card li.dim{opacity:.18}
+.card li.hit{background:#fff3b0}
+.c1{--c:#5a3ea8}.c1 h2{background:#5a3ea8}
+.c2{--c:#4a9a3c}.c2 h2{background:#3f9a4a}
+.c3{--c:#1f6fd8}.c3 h2{background:#1f6fd8}
+.c4{--c:#e0453a}.c4 h2{background:#e0453a}
+.c5{--c:#17a2b8}.c5 h2{background:#17a2b8}
+.c6{--c:#e6a817}.c6 h2{background:#e6a817}
+.c7{--c:#f06a10}.c7 h2{background:#f06a10}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:#0b1730;border:1px solid #2c4a84;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:50;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast b{color:#7fd0ff;font-family:Consolas,Menlo,monospace}
+footer{text-align:center;color:#7f93bb;font-size:13px;margin-top:44px}
+/* tablet / mobile */
+@media(max-width:860px){
+ .map{grid-template-columns:1fr 1fr;grid-template-areas:"h h" "t t" "a b" "c d" "e f" "g g";gap:26px 18px}
+ .map:before,.map:after{display:none}
+ .tux{width:120px;height:120px;font-size:72px}
+}
+@media(max-width:560px){
+ .map{grid-template-columns:1fr;grid-template-areas:"h" "t" "a" "b" "c" "d" "e" "f" "g"}
+ .card li{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="ctl">
+  <input id="q" type="search" placeholder="Search a command… (e.g. kill, disk, install)" autocomplete="off">
+  <button class="tg" id="tg">Show descriptions</button>
+ </div>
+
+ <div class="map" id="map">
+  <section class="card c1"><h2>File &amp; Directory<br>Management</h2><ul data-cat></ul></section>
+  <section class="card c2"><h2>System<br>Information</h2><ul data-cat></ul></section>
+  <section class="card c3"><h2>File Viewing<br>and Editing</h2><ul data-cat></ul></section>
+  <section class="card c4"><h2>Process<br>Management</h2><ul data-cat></ul></section>
+  <section class="card c5"><h2>Network Configuration/<br>and Monitoring</h2><ul data-cat></ul></section>
+  <section class="card c6"><h2>User and<br>Group Mgmt</h2><ul data-cat></ul></section>
+  <section class="card c7"><h2>Package<br>Management</h2><ul data-cat></ul></section>
+  <div class="hub">Commands<br> &amp; Shortcuts<br>Cheatsheets</div>
+  <div class="tux" aria-hidden="true">🐧</div>
+ </div>
+ <footer>Click any command to copy it · Press <b>/</b> to search</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA=[
+ [['ls','List directory contents'],['pwd','Print the current working directory'],['cd','Change directory'],['mkdir','Create a new directory'],['rmdir','Remove an empty directory'],['touch','Create an empty file or update its timestamp'],['rm','Remove files or directories']],
+ [['uname','Print system / kernel information'],['df','Show free disk space per filesystem'],['du','Show disk usage of files and folders'],['free','Display memory usage'],['hwinfo','Probe and list hardware details'],['lsblk','List block devices (disks and partitions)']],
+ [['cat','Print a file\'s contents'],['less','Scroll through a file page by page'],['more','Simple pager for long output'],['nano','Beginner-friendly terminal text editor'],['gedit','Graphical text editor']],
+ [['ps','Snapshot of running processes'],['top','Live view of processes and load'],['kill','Send a signal to a process by PID'],['killall','Kill processes by name'],['pstree','Show processes as a tree'],['htop','Interactive process viewer']],
+ [['ifconfig','Configure network interfaces (legacy)'],['ip','Show and manage addresses, routes, links'],['ping','Test reachability of a host'],['wget','Download files from the web'],['ss','Inspect sockets and open ports']],
+ [['useradd','Create a new user'],['usermod','Modify an existing user'],['userdel','Delete a user'],['groupadd','Create a new group'],['groupdel','Delete a group'],['passwd','Change a user password']],
+ [['apt','Debian/Ubuntu package manager'],['apt-get','Classic Debian package tool'],['dnf','Fedora/RHEL package manager'],['yum','Older RHEL/CentOS package manager'],['dpkg','Low-level Debian package tool'],['rpm','Low-level RPM package tool']]
+];
+document.querySelectorAll('[data-cat]').forEach((ul,i)=>{
+ ul.innerHTML=DATA[i].map(c=>`<li data-c="${c[0]}" data-d="${c[1]}"><code>${c[0]}</code><small>${c[1]}</small></li>`).join('');
+});
+const toast=document.getElementById('toast');let th;
+function say(h){toast.innerHTML=h;toast.classList.add('show');clearTimeout(th);th=setTimeout(()=>toast.classList.remove('show'),2200)}
+document.getElementById('map').addEventListener('click',async e=>{
+ const li=e.target.closest('li');if(!li)return;const c=li.dataset.c;
+ try{await navigator.clipboard.writeText(c)}catch(_){const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+ say(`Copied <b>${c}</b> — ${li.dataset.d}`);
+});
+// search
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{
+ const v=q.value.trim().toLowerCase();
+ document.querySelectorAll('li').forEach(li=>{
+  const m=!v||(li.dataset.c+' '+li.dataset.d).toLowerCase().includes(v);
+  li.classList.toggle('dim',!m);li.classList.toggle('hit',!!v&&m);
+ });
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==='Escape'){q.value='';q.dispatchEvent(new Event('input'));q.blur()}});
+// descriptions toggle
+const tg=document.getElementById('tg');
+tg.onclick=()=>{const on=document.body.classList.toggle('desc');tg.classList.toggle('on',on);tg.textContent=on?'Hide descriptions':'Show descriptions'};
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Side Hustle Ideas: Boost Your Income!</title>
+<meta name="claude:search" content="One-page site about six side hustle ideas (freelancing, selling online, tutoring, content creation, pet sitting, delivery driving) on a corkboard background. Sticky menu, round sticker cards that open a popup with details and steps, a get-started section, and a footer menu. Responsive down to small phones.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#1d2a4a;--cork:#c8905a;--hh:60px}
+*,*::before,*::after{box-sizing:border-box}
+:root{padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + env(safe-area-inset-top,0px) + 8px)}
+body{margin:0;min-height:100vh;font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);overflow-x:hidden;
+  background-color:var(--cork);
+  background-image:radial-gradient(#8f5f33 1px,transparent 1.5px),radial-gradient(#e0ad7a 1px,transparent 1.5px),radial-gradient(#a9743f 1.5px,transparent 2px);
+  background-size:9px 9px,13px 13px,17px 17px;background-position:0 0,4px 5px,7px 2px}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+.wrap{max-width:900px;margin:0 auto;padding:0 clamp(14px,4vw,32px)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding-top:env(safe-area-inset-top,0px);box-shadow:0 3px 10px #0005}
+.bar{max-width:900px;margin:0 auto;height:var(--hh);display:flex;align-items:center;gap:12px;padding:0 clamp(14px,4vw,32px)}
+.logo{font-weight:700;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:26px;height:26px;border-radius:50%;background:#fbd34b;display:grid;place-items:center;color:var(--ink);font-style:normal;font-size:.95rem}
+.menu{margin-left:auto;display:flex;gap:clamp(14px,3vw,26px)}
+.menu a{text-decoration:none;font-weight:500;padding:8px 2px;border-bottom:2px solid transparent}
+.menu a:hover,.menu a.act{border-color:#fbd34b}
+.burger{display:none;margin-left:auto;width:42px;height:42px;border:2px solid #fff6;border-radius:10px;background:none;color:#fff;cursor:pointer}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:currentColor;margin:auto;position:relative;border-radius:2px;transition:transform .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:640px){
+  .burger{display:block}
+  .menu{position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;gap:0;background:var(--ink);padding:4px clamp(14px,4vw,32px) 12px;display:none;border-top:1px solid #fff3}
+  .menu.open{display:flex}
+  .menu a{padding:14px 2px;border-bottom:1px solid #fff2}
+}
+
+/* sections */
+section{padding:clamp(34px,7vw,64px) 0}
+h1,h2.t{margin:0;text-align:center;font-weight:700;line-height:1.05;text-transform:uppercase;-webkit-text-stroke:clamp(5px,1.4vw,10px) #fff;paint-order:stroke fill;text-shadow:0 4px 0 #0002}
+h1{font-size:clamp(1.8rem,9vw,4rem)}
+h2.t{font-size:clamp(1.5rem,7vw,2.6rem)}
+.o{color:#f58a2d}.y{color:#f9c93a}.b{color:#4aa3d8}.g{color:#3fae6d}.r{color:#e8603c}
+.l2{display:block;margin-top:.05em}
+.lead{max-width:540px;margin:20px auto 0;text-align:center;background:#fffd;border-radius:14px;padding:12px 16px;font-size:clamp(.95rem,3.8vw,1.1rem)}
+.btn{font:inherit;font-weight:700;text-transform:uppercase;cursor:pointer;display:inline-block;text-decoration:none;background:#fbd34b;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:12px clamp(16px,4vw,28px);font-size:clamp(.9rem,3.8vw,1.15rem);box-shadow:0 5px 0 #0003,0 0 0 5px #fff;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.center{text-align:center;margin-top:clamp(22px,5vw,34px)}
+
+/* stickers */
+.grid{list-style:none;margin:clamp(22px,5vw,38px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3.5vw,28px)}
+.sticker{position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:var(--c);border:clamp(5px,1.4vw,9px) solid #fff;overflow:hidden;color:var(--ink);font:inherit;text-align:center;
+  box-shadow:0 8px 14px #0004;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12% 10% 10%;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.sticker::after{content:"";position:absolute;top:0;right:0;width:30%;aspect-ratio:1;background:linear-gradient(225deg,transparent 50%,#eee 50%,#fff 100%);box-shadow:-2px 2px 6px #0003;border-bottom-left-radius:30%}
+.sticker:hover,.sticker:focus-visible{transform:rotate(-3deg) scale(1.04);box-shadow:0 14px 22px #0005}
+.sticker svg{width:46%;height:auto;flex:none}
+.sticker b{font-size:clamp(.62rem,2.7vw,1.05rem);line-height:1.1;text-transform:uppercase}
+.sticker small{font-size:clamp(.55rem,2.3vw,.85rem);line-height:1.15;font-weight:500}
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr);max-width:280px;margin-left:auto;margin-right:auto}}
+
+/* steps */
+.steps{list-style:none;margin:clamp(22px,5vw,34px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:#fffe;border:3px solid var(--ink);border-radius:16px;padding:16px;box-shadow:0 5px 0 #0003}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f58a2d;color:#fff;font-weight:700;margin-bottom:8px}
+.steps b{display:block;font-size:1.1rem}
+.steps span{font-size:.95rem}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
+
+/* contact */
+.card{max-width:520px;margin:clamp(20px,5vw,32px) auto 0;background:#fffe;border:3px solid var(--ink);border-radius:16px;padding:clamp(16px,4vw,24px);box-shadow:0 5px 0 #0003}
+.card label{display:block;font-weight:600;margin:0 0 4px}
+.card input,.card textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;margin-bottom:14px;background:#fff;color:var(--ink)}
+.card .ok{margin:14px 0 0;font-weight:600;color:#1f7a45}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+.fgrid{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{text-decoration:none;opacity:.9}footer a:hover{text-decoration:underline}
+.copy{margin:22px 0 0;font-size:.85rem;opacity:.7}
+
+/* popup */
+dialog{padding:0;border:4px solid var(--ink);border-radius:20px;width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#fff;color:var(--ink);font-family:inherit;box-shadow:0 20px 50px #0007}
+dialog::backdrop{background:#1d2a4acc}
+.mh{background:var(--c);padding:20px 16px 14px;text-align:center;position:relative}
+.mh svg{width:72px;height:auto}
+.mh h3{margin:6px 0 0;font-size:1.35rem;text-transform:uppercase;line-height:1.1}
+.x{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:inherit;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--ink)}
+.mb{padding:16px 20px 22px}
+.mb p{margin:0 0 12px}
+.mb h4{margin:14px 0 6px;font-size:1rem;text-transform:uppercase}
+.mb ol{margin:0;padding-left:20px}.mb li{margin:4px 0}
+.mb .btn{margin-top:18px;width:100%;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.sticker:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#home"><i>$</i>Side Hustles</a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#home">Home</a><a href="#ideas">Ideas</a><a href="#start">Get started</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+
+<main>
+<section id="home"><div class="wrap">
+  <h1><span class="o">Side</span> <span class="r">Hustle</span> <span class="y">Ideas:</span>
+    <span class="l2"><span class="b">Boost</span> <span class="g">Your Income!</span></span></h1>
+  <p class="lead">Six simple ways to earn extra money around your schedule. Pick one that fits your skills and start this week.</p>
+  <p class="center"><a class="btn" href="#ideas">See the ideas</a></p>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+  <h2 class="t"><span class="b">Pick your</span> <span class="o">hustle</span></h2>
+  <p class="lead">Tap a sticker to see what it involves and how to begin.</p>
+  <ul class="grid" id="grid"></ul>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2 class="t"><span class="g">Start earning</span> <span class="y">extra today</span></h2>
+  <ol class="steps">
+    <li><b>Choose one</b><span>Match an idea to your skills, free hours and equipment.</span></li>
+    <li><b>Start small</b><span>Take your first client, order or job before you invest in anything.</span></li>
+    <li><b>Keep records</b><span>Track what you earn and spend, and check local rules and taxes.</span></li>
+  </ol>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="t"><span class="r">Get</span> <span class="b">in touch</span></h2>
+  <form class="card" id="form" novalidate>
+    <label for="n">Name</label><input id="n" name="n" autocomplete="name" required>
+    <label for="e">Email</label><input id="e" name="e" type="email" autocomplete="email" required>
+    <label for="m">Message</label><textarea id="m" name="m" rows="4" required></textarea>
+    <button class="btn" type="submit" style="width:100%">Send message</button>
+    <p class="ok" id="ok" role="status" hidden></p>
+  </form>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><b>Side Hustles</b><br>@TheWealthOS</div>
+      <nav aria-label="Footer"><a href="#home">Home</a><a href="#ideas">Ideas</a><a href="#start">Get started</a><a href="#contact">Contact</a></nav>
+    </div>
+    <p class="copy">© <span id="yr"></span> Side Hustles. Earnings vary and are not guaranteed.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="mh" id="mh"><button class="x" id="close" type="button" aria-label="Close">×</button><span id="mi"></span><h3 id="dt"></h3></div>
+  <div class="mb"><p id="dd"></p><h4>How to start</h4><ol id="ds"></ol><h4>Good fit if</h4><p id="df"></p>
+    <a class="btn" href="#start" id="go">Get started</a></div>
+</dialog>
+
+<script>
+var S='fill="none" stroke="#1d2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+var items=[
+ {c:"#f8d85a",t:"Freelancing",s:"(Skills & Services)",i:'<svg viewBox="0 0 64 56" '+S+'><rect x="10" y="6" width="44" height="30" rx="3" fill="#fff"/><path d="M4 42h56l-4 8H8z" fill="#cfd8e3"/><circle cx="32" cy="21" r="6" stroke="#f58a2d"/><path d="M32 12v3M32 27v3M23 21h3M38 21h3" stroke="#f58a2d"/></svg>',
+  d:"Sell a skill you already have, such as writing, design, editing, coding or bookkeeping, to clients on a per-project basis.",
+  st:["List your best skill and the problem it solves.","Make a small portfolio with two or three samples.","Create a profile on a freelance marketplace and pitch your first jobs."],
+  f:"you have a marketable skill and a laptop."},
+ {c:"#f59a63",t:"Selling Online",s:"(E-commerce, Crafts)",i:'<svg viewBox="0 0 64 56" '+S+'><path d="M4 8h8l7 28h28l7-20H16" fill="#fff"/><circle cx="24" cy="46" r="4" fill="#fff"/><circle cx="44" cy="46" r="4" fill="#fff"/><circle cx="40" cy="14" r="9" fill="#4aa3d8"/><path d="M31 14h18M40 5c-5 5-5 13 0 18M40 5c5 5 5 13 0 18"/></svg>',
+  d:"Sell handmade crafts, second-hand finds or products you source through an online shop or marketplace.",
+  st:["Choose a product you can make or source cheaply.","Photograph it clearly and write an honest listing.","Open a shop on a marketplace and test with a few items."],
+  f:"you enjoy making things or spotting good deals."},
+ {c:"#8cc4e8",t:"Online Tutoring",s:"(Teach & Share Knowledge)",i:'<svg viewBox="0 0 64 56" '+S+'><path d="M8 20c8-3 16-3 24 2 8-5 16-5 24-2v28c-8-3-16-3-24 2-8-5-16-5-24-2z" fill="#fff"/><path d="M32 22v28"/><path d="M14 18c0-12 8-14 18-14s18 2 18 14"/><rect x="10" y="14" width="6" height="10" rx="3" fill="#f58a2d"/><rect x="48" y="14" width="6" height="10" rx="3" fill="#f58a2d"/></svg>',
+  d:"Teach a subject or language one-on-one or in small groups over video calls.",
+  st:["Pick a subject and level you can teach confidently.","Set your hourly rate and weekly availability.","Join a tutoring platform or tell local parents and students."],
+  f:"you are patient and know a subject well."},
+ {c:"#8cc4e8",t:"Content Creation",s:"(YouTube, Blog, Social Media)",i:'<svg viewBox="0 0 64 56" '+S+'><rect x="4" y="14" width="56" height="36" rx="6" fill="#f59a63"/><path d="M20 14l4-8h16l4 8"/><circle cx="32" cy="32" r="13" fill="#fff"/><path d="M28 25l11 7-11 7z" fill="#e8603c"/></svg>',
+  d:"Build an audience with videos, articles or posts, then earn from ads, sponsors or your own products.",
+  st:["Choose a topic you can talk about for months.","Publish on a regular schedule, even if it is small.","Learn what your audience likes, then add ways to earn."],
+  f:"you are consistent and enjoy creating in public."},
+ {c:"#8fd1a0",t:"Pet Sitting / Dog Walking",s:"(Animal Lovers)",i:'<svg viewBox="0 0 64 56" '+S+'><path d="M20 6c-8 0-6 12 2 12h20c8 0 10-12 2-12-3 0-5 2-6 4H26c-1-2-3-4-6-4z" transform="translate(0 14) rotate(-20 32 20)" fill="#fff"/><path d="M10 12c8 10 14 4 14-4" stroke="#e8603c"/></svg>',
+  d:"Look after neighbors' pets by walking dogs, feeding them or staying while owners are away.",
+  st:["Tell neighbors and friends what you offer.","Meet each pet first and note its routine and needs.","Agree prices and schedule, and ask for reviews."],
+  f:"you love animals and have flexible hours."},
+ {c:"#f8d85a",t:"Delivery Driver",s:"(Food & Packages)",i:'<svg viewBox="0 0 64 56" '+S+'><rect x="34" y="4" width="22" height="22" fill="#e9c58f"/><path d="M4 40c0-6 4-8 8-8l8-10h20l8 10c5 0 8 3 8 8v4H4z" fill="#f08a5d"/><path d="M22 24h18l5 8H16z" fill="#8cc4e8"/><circle cx="18" cy="46" r="6" fill="#fff"/><circle cx="46" cy="46" r="6" fill="#fff"/></svg>',
+  d:"Deliver food and packages for delivery apps whenever it suits you.",
+  st:["Check the age, vehicle and license rules in your area.","Apply to one or more delivery apps.","Drive at busy times and track fuel costs against earnings."],
+  f:"you have a reliable vehicle and want flexible hours."}
+];
+var g=document.getElementById('grid'),dlg=document.getElementById('dlg'),last;
+items.forEach(function(x,k){
+  var li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.className='sticker';b.style.setProperty('--c',x.c);
+  b.setAttribute('aria-haspopup','dialog');
+  b.innerHTML=x.i+'<b>'+x.t+'</b><small>'+x.s+'</small>';
+  b.addEventListener('click',function(){open(x,b)});
+  li.appendChild(b);g.appendChild(li);
+});
+function open(x,b){
+  last=b;
+  document.getElementById('mh').style.setProperty('--c',x.c);
+  document.getElementById('mi').innerHTML=x.i;
+  document.getElementById('dt').textContent=x.t;
+  document.getElementById('dd').textContent=x.d;
+  document.getElementById('df').textContent='You ' + (x.f.indexOf('you ')===0?x.f.slice(4):x.f);
+  document.getElementById('ds').innerHTML=x.st.map(function(s){return'<li>'+s+'</li>'}).join('');
+  dlg.showModal();dlg.scrollTop=0;
+}
+function shut(){dlg.close();if(last)last.focus()}
+document.getElementById('close').onclick=shut;
+document.getElementById('go').onclick=function(){dlg.close()};
+dlg.addEventListener('click',function(e){if(e.target===dlg)shut()});
+
+var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,ok=document.getElementById('ok');
+  if(!f.n.value.trim()||!/\S+@\S+\.\S+/.test(f.e.value)||!f.m.value.trim()){ok.hidden=false;ok.style.color='#b3261e';ok.textContent='Please fill in your name, a valid email and a message.';return}
+  ok.style.color='';ok.hidden=false;ok.textContent='Thanks, '+f.n.value.trim()+'. Your message is ready to send once a form service is connected.';f.reset();
+});
+</script>
+</body>
+</html>

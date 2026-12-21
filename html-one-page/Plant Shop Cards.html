@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plant Shop Cards</title>
+<meta name="claude:search" content="Product listing grid of plant cards in bold background colors (orange, teal, purple), each with a potted plant illustration, category, name and a white price pill. Cards wrap and center responsively, down to very small phones.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--page:#ffffff;--ink:#17142b;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#16141f;--ink:#f4f2fb}}
+:root[data-theme="dark"]{--page:#16141f;--ink:#f4f2fb}
+*,*::before,*::after{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,-apple-system,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(16px,5vw,48px) clamp(12px,4vw,24px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));justify-content:start;align-items:stretch;gap:clamp(12px,3vw,28px)}
+.card{position:relative;overflow:hidden;min-width:0;height:100%;aspect-ratio:143/190;border-radius:6px;color:#fff;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(10px,3vw,14px);
+  box-shadow:0 4px 14px #0003;background:var(--c)}
+.card::before,.card::after{content:"";position:absolute;background:#ffffff14;transform:rotate(45deg);pointer-events:none}
+.card::before{width:70%;aspect-ratio:1;right:-18%;top:30%}
+.card::after{width:55%;aspect-ratio:1;left:-20%;top:12%;background:#ffffff0d}
+.plant{position:absolute;left:50%;top:6%;width:78%;transform:translateX(-50%);height:auto;filter:drop-shadow(0 10px 8px #0003)}
+.meta{position:relative;display:flex;flex-direction:column;gap:2px}
+.cat{font-size:clamp(.62rem,2.4vw,.78rem);opacity:.75}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.name{font-weight:800;font-size:clamp(.85rem,3.4vw,1.05rem);line-height:1.15;overflow-wrap:anywhere}
+.price{flex:none;background:#fff;color:var(--c);font-weight:800;font-size:clamp(.6rem,2.3vw,.75rem);padding:5px 10px;border-radius:999px;box-shadow:0 2px 6px #0002}
+.card{cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 10px 22px #0004;outline:none}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* two per row on phones, one on tiny */
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:300px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="grid" id="grid"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="plant" viewBox="0 0 120 150">
+      <g fill="#2f8f3a"><path d="M60 78C40 70 28 48 36 22c20 6 32 28 24 56z"/><path d="M60 78c-2-30 10-52 34-58 4 26-8 48-34 58z" fill="#3aa346"/><path d="M60 80C34 84 12 68 8 44c26-4 46 10 52 36z" fill="#34983f"/><path d="M60 80c8-26 28-40 54-36-2 24-22 40-54 36z" fill="#2c8736"/><path d="M60 78C52 58 54 36 62 12c10 20 10 44-2 66z" fill="#3fae4b"/></g>
+      <path d="M60 80v22" stroke="#2c7a34" stroke-width="3"/>
+      <ellipse cx="60" cy="104" rx="32" ry="6" fill="#d9d9d9"/>
+      <path d="M28 104h64l-6 40a6 6 0 0 1-6 5H40a6 6 0 0 1-6-5z" fill="#f2f2f2"/>
+      <path d="M28 104h64l-1.5 10H29.5z" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+var items=[
+  {cat:"Indoor",name:"Peace Lily",price:36.00,c:"#f97316"},
+  {cat:"Outdoor",name:"Monstera",price:45.00,c:"#14b8a6"},
+  {cat:"Outdoor",name:"Oak Tree",price:68.50,c:"#a855f7"},
+  {cat:"Outdoor",name:"Oak Tree",price:68.50,c:"#a855f7"},
+  {cat:"Outdoor",name:"Oak Tree",price:68.50,c:"#a855f7"}
+];
+var grid=document.getElementById('grid');
+items.forEach(function(p){
+  var a=document.createElement('article');
+  a.className='card';a.tabIndex=0;a.style.setProperty('--c',p.c);
+  a.setAttribute('aria-label',p.name+', '+p.cat+', $'+p.price.toFixed(2));
+  a.innerHTML='<svg class="plant" viewBox="0 0 120 150" aria-hidden="true"><use href="#plant"/></svg>'+
+    '<div class="meta"><span class="cat">'+p.cat+'</span><div class="row"><span class="name">'+p.name+
+    '</span><span class="price">$'+p.price.toFixed(2)+'</span></div></div>';
+  grid.appendChild(a);
+});
+</script>
+</body>
+</html>
